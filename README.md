@@ -2,6 +2,8 @@
 
 An interactive educational companion to the [31 December 2026 OpenAI mathematics release](https://github.com/openai/math/blob/main/history.md#december-31-2026).
 
+**Live site:** [t7labs.uk/physics](https://t7labs.uk/physics/)
+
 Three browser-based illustrations explore counterintuitive claims in mathematical physics:
 
 | Illustration | What you can explore |
