@@ -314,7 +314,8 @@
       ctx.fillText('width ℓ = ' + fmtNum(ell, 3), vcx, calY + 13);
 
       // Right / bottom panel: Scaling plot + finite energy balance bars
-      const plotH = compact ? Math.max(66, right.h * 0.40) : right.h * 0.56;
+      const shortDesk = !compact && h < 410;
+      const plotH = compact ? Math.max(66, right.h * 0.40) : right.h * (shortDesk ? 0.50 : 0.56);
       const px = right.x + (compact ? 22 : 16);
       const py = right.y + (compact ? 20 : 30);
       const pw = right.w - (compact ? 30 : 28);
@@ -396,14 +397,14 @@
       ctx.textAlign = 'right'; ctx.fillText('t → 1', px + pw, py + ph + 13);
 
       // Finite energy balance gauge bars
-      const by = py + ph + (compact ? 24 : 34);
-      const bh = compact ? 6.5 : 9;
+      const by = py + ph + (compact ? 24 : (shortDesk ? 22 : 34));
+      const bh = compact ? 6.5 : (shortDesk ? 7 : 9);
       const bars = [
         { label: 'Volume ℓ³', val: vol, text: fmtNum(vol, 3), color: C.cyan },
         { label: 'Velocity² (1/ℓ)²', val: clamp(intensity / 100, 0, 1), text: fmtNum(intensity, 1) + '×', color: C.gold },
         { label: 'Local energy ℓ³·(1/ℓ)²', val: ell, text: fmtNum(ell, 3) + ' (finite)', color: C.coral }
       ];
-      const rowGap = compact ? 21 : 28;
+      const rowGap = compact ? 21 : (shortDesk ? 22 : 28);
       bars.forEach((b, idx) => {
         const y = by + idx * rowGap;
         if (y + 12 > h - 10) return;
@@ -584,10 +585,11 @@
       ctx.fillText('Log-scale view: outer ring ≈ ' + Math.round(viewMaxR) + '×', cx, left.y + left.h - 4);
 
       // Right / bottom timeline plot
+      const shortDesk = !compact && h < 410;
       const px = right.x + (compact ? 26 : 16);
       const py = right.y + (compact ? 10 : 20);
       const pw = right.w - (compact ? 36 : 28);
-      const ph = compact ? Math.max(70, right.h - 56) : Math.max(120, right.h - 68);
+      const ph = compact ? Math.max(70, right.h - 56) : (shortDesk ? Math.max(105, right.h - 62) : Math.max(120, right.h - 68));
 
       ctx.font = '600 ' + (compact ? 11 : 12.5) + 'px ' + FONT_SANS;
       ctx.fillStyle = C.ink; ctx.textAlign = 'left';
@@ -669,14 +671,14 @@
       ctx.fillStyle = C.gold; ctx.textAlign = 'right'; ctx.fillText('t → 1 (finite)', px + pw, py + ph + 13);
 
       // Legend / live readouts
-      const ly0 = py + ph + (compact ? 25 : 30);
+      const ly0 = py + ph + (compact ? 25 : (shortDesk ? 24 : 30));
       const rows = [
         { c: C.gold, label: '6+ finite-time: 1/(1−t)', v: fmtNum(Rfin, 1) + '×' },
         { c: C.violet, label: '5+ superlinear: 1+(10t)²', v: fmtNum(Rsup, 1) + '×' },
         { c: C.cyan, label: 'Linear contrast: 1+10t', v: fmtNum(Rlin, 1) + '×' }
       ];
       rows.forEach((row, i) => {
-        const y = ly0 + i * (compact ? 14 : 18);
+        const y = ly0 + i * (compact ? 14 : (shortDesk ? 15 : 18));
         if (y > h - 8) return;
         ctx.fillStyle = row.c; ctx.beginPath(); ctx.arc(px + 4, y - 3, 3.2, 0, TAU); ctx.fill();
         ctx.font = '500 ' + (compact ? 9.5 : 10.5) + 'px ' + FONT_SANS;
@@ -972,7 +974,7 @@
       if (!compact && branchW > 0.5) {
         ctx.font = '500 9.5px ' + FONT_SANS;
         ctx.fillStyle = C.muted; ctx.textAlign = 'center';
-        ctx.fillText('Inequivalent extensions (conceptual, not a literal split)', rcx, right.y + right.h + 10);
+        ctx.fillText('Inequivalent extensions (conceptual, not a literal split)', rcx, Math.min(h - 10, right.y + right.h + 10));
       }
     }
 
@@ -1149,10 +1151,11 @@
       ctx.restore();
 
       // RIGHT: Exact quadratic root portrait 2a² - a + 2μ = 0
+      const shortDesk = !compact && h < 410;
       const rx = right.x + (compact ? 30 : 28);
       const ry = right.y + (compact ? 18 : 26);
       const rw = right.w - (compact ? 38 : 38);
-      const rh = compact ? Math.max(66, right.h - 54) : Math.max(120, right.h - 76);
+      const rh = compact ? Math.max(66, right.h - 54) : (shortDesk ? Math.max(105, right.h - 62) : Math.max(120, right.h - 76));
 
       ctx.font = '600 ' + (compact ? 10.5 : 12) + 'px ' + FONT_SANS;
       ctx.fillStyle = C.ink; ctx.textAlign = 'left';
@@ -1213,7 +1216,7 @@
       ctx.textAlign = 'right'; ctx.fillStyle = C.muted; ctx.fillText('0.10', rx + rw, ry + rh + 13);
 
       // Numeric readout row
-      const ryRead = ry + rh + (compact ? 25 : 32);
+      const ryRead = ry + rh + (compact ? 25 : (shortDesk ? 24 : 32));
       ctx.font = '600 ' + (compact ? 9.5 : 10.5) + 'px ' + FONT_MONO;
       ctx.textAlign = 'left';
       ctx.fillStyle = C.gold; ctx.fillText('μ=' + fmtNum(mu, 4), rx, ryRead);
@@ -1231,8 +1234,8 @@
   // FilmPlayer engine
   // =========================================================================
   function mountFilm(fig, spec) {
+    const wrap = fig.querySelector('.film-canvas-wrap') || fig;
     const canvas = fig.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
     const playBtn = fig.querySelector('.film-play');
     const replayBtn = fig.querySelector('.film-replay');
     const loopBtn = fig.querySelector('.film-loop');
@@ -1246,15 +1249,83 @@
     let progress = 0; // 0..1
     let playing = false;
     let userPaused = false;
+    let autoPaused = false;
     let ended = false;
     let loop = false;
     let visible = false;
+    let failed = false;
     let mode = modeSel ? modeSel.value : 'default';
     let lastTs = 0;
     let lastDrawTs = 0;
     let rafId = null;
     let width = 640;
     let height = 360;
+
+    function disableControls() {
+      [playBtn, replayBtn, loopBtn, scrubber, modeSel, ...chapterBtns].forEach(el => {
+        if (el) el.disabled = true;
+      });
+    }
+
+    function showFallback(reason) {
+      if (failed) return;
+      failed = true;
+      if (canvas) canvas.style.display = 'none';
+      const existing = wrap.querySelector('.film-fallback');
+      if (!existing) {
+        const msg = document.createElement('div');
+        msg.className = 'film-fallback';
+        msg.setAttribute('role', 'status');
+        const heading = document.createElement('strong');
+        heading.textContent = 'Animated canvas unavailable in this browser';
+        const body = document.createElement('p');
+        body.textContent = 'The silent animation could not start (' + reason + '). The interactive SVG schematic and manual controls below have been opened instead.';
+        msg.appendChild(heading);
+        msg.appendChild(body);
+        wrap.appendChild(msg);
+      }
+      if (captionEl) captionEl.textContent = 'Interactive SVG fallback opened below.';
+      disableControls();
+      let details = null;
+      let sib = fig.nextElementSibling;
+      while (sib) {
+        if (sib.matches && sib.matches('details.detail-panel')) {
+          details = sib;
+          break;
+        }
+        sib = sib.nextElementSibling;
+      }
+      if (!details) {
+        const section = fig.closest('section');
+        details = section && section.querySelector('details.detail-panel');
+      }
+      if (details) details.open = true;
+    }
+
+    let ctx = null;
+    try {
+      ctx = canvas && typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
+    } catch (_err) {
+      ctx = null;
+    }
+
+    if (!ctx) {
+      showFallback('Canvas 2D context unavailable');
+      return {
+        play: () => {},
+        pause: () => {},
+        replay: () => {},
+        seek: () => {},
+        setMode: () => {},
+        setLoop: () => {},
+        getState: () => ({ id: spec.id, progress, timeSec: progress * spec.duration, duration: spec.duration, playing: false, autoPaused: false, ended, loop, mode, visible, width: 0, height: 0, fallback: true })
+      };
+    }
+
+    // Defensive inline sizing so even stale or missing CSS can never expand canvas backing store
+    canvas.style.display = 'block';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
 
     // Build chapter tick markers along scrubber track
     if (ticksEl && spec.chapters) {
@@ -1268,6 +1339,12 @@
       });
     }
 
+    function isStageInViewport() {
+      const r = fig.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+      return r.bottom > 4 && r.top < vh - 4 && r.height > 0;
+    }
+
     function currentChapter() {
       let active = spec.chapters[0];
       for (const ch of spec.chapters) {
@@ -1277,6 +1354,7 @@
     }
 
     function syncUI() {
+      if (failed) return;
       scrubber.value = progress.toFixed(3);
       timeEl.textContent = fmtTime(progress * spec.duration) + ' / ' + fmtTime(spec.duration);
       playBtn.textContent = playing ? 'Pause' : 'Play';
@@ -1293,22 +1371,37 @@
     }
 
     function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const nw = Math.max(240, Math.round(rect.width));
-      const nh = Math.max(200, Math.round(rect.height));
+      if (failed) return;
+      let rect = wrap.getBoundingClientRect();
+      if (rect.height < 120) {
+        const fallbackH = clamp(Math.round((rect.width || wrap.clientWidth || 640) * 9 / 16), 240, 460);
+        wrap.style.height = fallbackH + 'px';
+        rect = wrap.getBoundingClientRect();
+      }
+      const nw = clamp(Math.round(rect.width || wrap.clientWidth || 640), 240, 1400);
+      const nh = clamp(Math.round(rect.height || 360), 200, 640);
       const dpr = Math.min(window.devicePixelRatio || 1, isLowPower() ? 1.5 : 2);
       width = nw;
       height = nh;
-      if (canvas.width !== Math.round(nw * dpr) || canvas.height !== Math.round(nh * dpr)) {
-        canvas.width = Math.round(nw * dpr);
-        canvas.height = Math.round(nh * dpr);
+      const bw = Math.round(nw * dpr);
+      const bh = Math.round(nh * dpr);
+      if (canvas.width !== bw || canvas.height !== bh) {
+        canvas.width = bw;
+        canvas.height = bh;
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawFrame();
     }
 
     function drawFrame() {
-      spec.render(ctx, width, height, progress, mode, isLowPower());
+      if (failed) return;
+      try {
+        spec.render(ctx, width, height, progress, mode, isLowPower());
+      } catch (_err) {
+        stopLoop();
+        playing = false;
+        showFallback('Render error');
+      }
     }
 
     function stopLoop() {
@@ -1319,11 +1412,16 @@
     }
 
     function startLoop() {
-      if (rafId !== null) return;
+      if (failed || rafId !== null) return;
       lastTs = performance.now();
       lastDrawTs = 0;
       function tick(now) {
-        if (!playing || !visible || document.hidden) {
+        if (failed || !playing) {
+          rafId = null;
+          return;
+        }
+        if (document.hidden || (!visible && !isStageInViewport())) {
+          autoPaused = true;
           playing = false;
           rafId = null;
           syncUI();
@@ -1341,6 +1439,7 @@
             progress = 1;
             ended = true;
             playing = false;
+            autoPaused = false;
           }
         }
         if (now - lastDrawTs >= minFrameMs || !playing) {
@@ -1358,26 +1457,35 @@
     }
 
     function play(fromUser) {
-      if (fromUser) userPaused = false;
+      if (failed) return;
+      if (fromUser) {
+        userPaused = false;
+        autoPaused = false;
+      }
       if (ended || progress >= 0.999) {
         progress = 0;
         ended = false;
       }
+      visible = isStageInViewport() || Boolean(fromUser);
       playing = true;
-      visible = true; // allow programmatic/user play even before observer fires
       syncUI();
       drawFrame();
       startLoop();
     }
 
     function pause(fromUser) {
-      if (fromUser) userPaused = true;
+      if (failed) return;
+      if (fromUser) {
+        userPaused = true;
+        autoPaused = false;
+      }
       playing = false;
       stopLoop();
       syncUI();
     }
 
     function seek(u) {
+      if (failed) return;
       progress = clamp(Number(u), 0, 1);
       ended = progress >= 0.999;
       drawFrame();
@@ -1385,12 +1493,17 @@
     }
 
     function setMode(nextMode) {
+      if (failed) return;
       mode = nextMode;
       if (modeSel && modeSel.value !== nextMode) modeSel.value = nextMode;
       drawFrame();
       syncUI();
     }
 
+    canvas.addEventListener('click', () => {
+      if (playing) pause(true);
+      else play(true);
+    });
     playBtn.addEventListener('click', () => {
       if (playing) pause(true);
       else play(true);
@@ -1418,34 +1531,44 @@
       });
     });
 
-    // Viewport gating: never animate off-screen
+    // Viewport gating: pause only when truly off-screen; never autoplay on initial scroll-in
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => {
-        const ent = entries[0];
-        const nowVis = ent.isIntersecting && ent.intersectionRatio >= 0.15;
-        visible = nowVis;
-        if (!nowVis) {
+        const ent = entries[entries.length - 1];
+        const inView = ent.isIntersecting || isStageInViewport();
+        visible = inView;
+        if (!inView) {
           if (playing) {
+            autoPaused = true;
             playing = false;
             stopLoop();
             syncUI();
           }
-        } else if (!reducedMotionQuery.matches && !userPaused && !ended && !playing) {
+        } else if (autoPaused && !userPaused && !ended && !playing && !reducedMotionQuery.matches) {
+          autoPaused = false;
           playing = true;
           syncUI();
           startLoop();
         }
-      }, { threshold: [0, 0.15, 0.4] });
+      }, { threshold: [0, 0.01] });
       io.observe(fig);
     } else {
       visible = true;
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && playing) {
-        playing = false;
-        stopLoop();
+      if (document.hidden) {
+        if (playing) {
+          autoPaused = true;
+          playing = false;
+          stopLoop();
+          syncUI();
+        }
+      } else if (autoPaused && !userPaused && !ended && !playing && !reducedMotionQuery.matches && isStageInViewport()) {
+        autoPaused = false;
+        playing = true;
         syncUI();
+        startLoop();
       }
     });
 
@@ -1455,14 +1578,16 @@
       }
     });
 
+    // Observe the wrapper (never <canvas>) so HiDPI backing-store resizing cannot loop
     if ('ResizeObserver' in window) {
       const ro = new ResizeObserver(resize);
-      ro.observe(canvas);
+      ro.observe(wrap);
     } else {
       window.addEventListener('resize', resize);
     }
 
-    // Initial render
+    // Initial paused render
+    visible = isStageInViewport();
     resize();
     syncUI();
 
@@ -1473,7 +1598,7 @@
       seek,
       setMode,
       setLoop: v => { loop = Boolean(v); syncUI(); },
-      getState: () => ({ id: spec.id, progress, timeSec: progress * spec.duration, duration: spec.duration, playing, ended, loop, mode, visible, width, height })
+      getState: () => ({ id: spec.id, progress, timeSec: progress * spec.duration, duration: spec.duration, playing, autoPaused, ended, loop, mode, visible, width, height, fallback: false })
     };
   }
 

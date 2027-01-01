@@ -248,24 +248,38 @@ textarea.control { resize: vertical; min-height: 7rem; }
   border: 1px solid rgba(130, 165, 212, 0.24);
   border-radius: 18px;
   overflow: hidden;
-  margin-top: 20px;
+  margin-top: 18px;
   box-shadow: 0 14px 36px rgba(5, 11, 22, 0.24);
 }
 .film-canvas-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: clamp(310px, min(54vw, 54vh), 460px);
   background: #0b1424;
+  overflow: hidden;
 }
 .film-canvas {
   display: block;
   width: 100%;
   height: 100%;
+  cursor: pointer;
 }
+.film-fallback {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 20px 24px;
+  color: #d6e4f7;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.film-fallback strong { color: #ffc46d; }
 .film-caption {
-  padding: 12px 18px;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  padding: 9px 16px;
+  font-size: 0.89rem;
+  line-height: 1.45;
   color: #d6e4f7;
   background: #101d34;
   border-top: 1px solid rgba(130, 165, 212, 0.16);
@@ -273,8 +287,8 @@ textarea.control { resize: vertical; min-height: 7rem; }
 .film-controls {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 16px 14px;
+  gap: 8px;
+  padding: 10px 14px 12px;
   background: #0e192d;
   border-top: 1px solid rgba(130, 165, 212, 0.18);
 }
@@ -303,6 +317,21 @@ textarea.control { resize: vertical; min-height: 7rem; }
   background: #1f3b5c;
   border-color: #5fe3e1;
   color: #5fe3e1;
+}
+.film-play {
+  background: #1a3754;
+  border-color: rgba(95, 227, 225, 0.65);
+  color: #eef4ff;
+  font-weight: 600;
+}
+.film-play[aria-pressed="true"] {
+  background: #1f3b5c;
+  border-color: #5fe3e1;
+  color: #5fe3e1;
+}
+.film-btn:disabled, .film-mode:disabled, .film-scrub:disabled, .film-chapter:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .film-btn:focus-visible, .film-mode:focus-visible, .film-scrub:focus-visible, .film-chapter:focus-visible, .detail-panel > summary:focus-visible {
   outline: 2px solid #ffc46d;
@@ -371,8 +400,8 @@ textarea.control { resize: vertical; min-height: 7rem; }
   background: rgba(255, 196, 109, 0.12);
 }
 .film-note {
-  padding: 9px 18px 13px;
-  font-size: 0.82rem;
+  padding: 7px 16px 10px;
+  font-size: 0.8rem;
   line-height: 1.45;
   color: #9bb1cf;
   background: #0b1424;
@@ -406,7 +435,7 @@ textarea.control { resize: vertical; min-height: 7rem; }
 }
 @media (max-width: 680px) {
   .film-stage { border-radius: 14px; }
-  .film-canvas-wrap { aspect-ratio: auto; height: 475px; }
+  .film-canvas-wrap { height: clamp(410px, 56vh, 475px); }
   .film-controls { padding: 10px 12px 12px; }
   .film-caption { padding: 10px 12px; font-size: 0.86rem; }
   .film-note { padding: 8px 12px 11px; font-size: 0.8rem; }

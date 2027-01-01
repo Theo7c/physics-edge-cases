@@ -4,7 +4,7 @@ An interactive educational companion to the [31 December 2026 OpenAI mathematics
 
 **Live site:** [t7labs.uk/physics](https://t7labs.uk/physics/)
 
-Four silent, browser-rendered animated films (`films.js`, HTML5 Canvas) walk through the mechanisms with play/pause, replay, loop, chapter jumps, mode presets, and timeline scrubbing. All original interactive SVG schematics (`visuals.js`) remain available inside each section's collapsible *Detailed schematic & manual controls* panel. Animations pause off-screen, respect `prefers-reduced-motion`, throttle on smaller/low-power devices, and use zero audio, external libraries, or CDNs.
+Four silent, browser-rendered animated films (`films.js`, HTML5 Canvas) walk through the mechanisms with play/pause, replay, loop, chapter jumps, mode presets, and timeline scrubbing. All original interactive SVG schematics (`visuals.js`) remain available inside each section's collapsible *Detailed schematic & manual controls* panel. Animations start paused for reliable manual playback, pause when scrolled fully off-screen, respect `prefers-reduced-motion`, throttle on smaller/low-power devices, use versioned static asset links (`?v=3`) with defensive canvas sizing, automatically fall back to opening the interactive SVG panel if Canvas 2D cannot initialise, and use zero audio, external libraries, or CDNs.
 
 | Illustration | Animated film | Detailed schematic |
 | --- | --- | --- |
