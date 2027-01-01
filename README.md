@@ -4,13 +4,14 @@ An interactive educational companion to the [31 December 2026 OpenAI mathematics
 
 **Live site:** [t7labs.uk/physics](https://t7labs.uk/physics/)
 
-Three browser-based illustrations explore counterintuitive claims in mathematical physics:
+Four silent, browser-rendered animated films (`films.js`, HTML5 Canvas) walk through the mechanisms with play/pause, replay, loop, chapter jumps, mode presets, and timeline scrubbing. All original interactive SVG schematics (`visuals.js`) remain available inside each section's collapsible *Detailed schematic & manual controls* panel. Animations pause off-screen, respect `prefers-reduced-motion`, throttle on smaller/low-power devices, and use zero audio, external libraries, or CDNs.
 
-| Illustration | What you can explore |
-| --- | --- |
-| Fluid blowup | A toy shrinking vortex core, rising amplitude and finite local energy. |
-| Newtonian escape | Schematic finite-time and superlinear separation curves, contrasted with linear growth. |
-| Cosmic censorship | Conceptual causal diagrams, with a self-similar Vaidya null-dust collapse example. |
+| Illustration | Animated film | Detailed schematic |
+| --- | --- | --- |
+| Fluid blowup | 18 s 3D-projected shrinking vortex core, filament swirl, amplitude spike, and finite energy balance bars. | Toy shrinking vortex core, rising amplitude and finite local energy. |
+| Newtonian escape | 20 s log-scale zoom-out comparing 6+ finite-time, 5+ superlinear, and linear separation curves. | Schematic finite-time and superlinear separation curves, contrasted with linear growth. |
+| Cosmic censorship | 20 s conceptual spacetime sheet, horizon dissolution, escaping rays, and branching future sheets. | Conceptual causal diagrams comparing hidden, visible, and branching extensions. |
+| Vaidya toy | 16 s analytic sweep across the exact μ = 1/16 threshold (`2a² − a + 2μ = 0`). | Self-similar null-dust collapse curve with manual μ slider and threshold jump. |
 
 **Scope:** The first two displays and the causal diagrams are schematic, not numerical solutions of the governing equations. The Vaidya example is a classical analytic toy with matter, not the claimed four-dimensional vacuum construction. This project does not verify, reproduce, or establish any of the claimed proofs. See the linked primary papers and formal statements for the actual results.
 
@@ -26,9 +27,10 @@ Then visit `http://localhost:8000`. No build tools, API keys, external fonts, li
 
 ## Contents
 
-- `index.html`: explanatory text and SVG diagrams.
-- `styles.css`: responsive styling.
-- `visuals.js`: interactive controls and toy models.
+- `index.html`: explanatory text, animated film stages, and collapsible SVG diagrams.
+- `styles.css`: responsive styling, transport controls, and reduced-motion support.
+- `films.js`: silent procedural HTML5 Canvas animated films (no external dependencies).
+- `visuals.js`: original manual SVG controls and toy models.
 
 ## Sources
 

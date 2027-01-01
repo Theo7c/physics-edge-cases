@@ -241,3 +241,177 @@ textarea.control { resize: vertical; min-height: 7rem; }
   .image-hero h1 { font-size: 2.5rem; }
 }
 
+/* Browser-rendered scientific films */
+.film-stage {
+  background: #0d182b;
+  color: #eef4ff;
+  border: 1px solid rgba(130, 165, 212, 0.24);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-top: 20px;
+  box-shadow: 0 14px 36px rgba(5, 11, 22, 0.24);
+}
+.film-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b1424;
+}
+.film-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.film-caption {
+  padding: 12px 18px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #d6e4f7;
+  background: #101d34;
+  border-top: 1px solid rgba(130, 165, 212, 0.16);
+}
+.film-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 14px;
+  background: #0e192d;
+  border-top: 1px solid rgba(130, 165, 212, 0.18);
+}
+.film-transport {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.film-btn, .film-mode {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(130, 165, 212, 0.34);
+  background: #172742;
+  color: #eef4ff;
+  cursor: pointer;
+}
+.film-btn:hover, .film-mode:hover {
+  border-color: #5fe3e1;
+}
+.film-btn[aria-pressed="true"] {
+  background: #1f3b5c;
+  border-color: #5fe3e1;
+  color: #5fe3e1;
+}
+.film-btn:focus-visible, .film-mode:focus-visible, .film-scrub:focus-visible, .film-chapter:focus-visible, .detail-panel > summary:focus-visible {
+  outline: 2px solid #ffc46d;
+  outline-offset: 2px;
+}
+.film-scrubber-wrap {
+  position: relative;
+  flex: 1 1 200px;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  height: 36px;
+}
+.film-scrub {
+  width: 100%;
+  margin: 0;
+  accent-color: #5fe3e1;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+.film-ticks {
+  position: absolute;
+  inset: 0 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+.film-tick {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  width: 1.5px;
+  background: rgba(255, 196, 109, 0.55);
+}
+.film-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  color: #a9bbd4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.film-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.film-chapter {
+  font: inherit;
+  font-size: 0.8rem;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 165, 212, 0.28);
+  background: transparent;
+  color: #b7c9e2;
+  cursor: pointer;
+}
+.film-chapter:hover {
+  border-color: #5fe3e1;
+  color: #eef4ff;
+}
+.film-chapter[aria-current="true"] {
+  border-color: #ffc46d;
+  color: #ffc46d;
+  background: rgba(255, 196, 109, 0.12);
+}
+.film-note {
+  padding: 9px 18px 13px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #9bb1cf;
+  background: #0b1424;
+  border-top: 1px solid rgba(130, 165, 212, 0.12);
+}
+.film-rm-note {
+  display: none;
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: #ffc46d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-rm-note { display: inline; }
+}
+.detail-panel {
+  margin-top: 14px;
+  border: 1px solid var(--orbit-line);
+  border-radius: 14px;
+  background: transparent;
+}
+.detail-panel > summary {
+  padding: 12px 16px;
+  font-weight: 500;
+  font-size: 0.94rem;
+  list-style-position: inside;
+}
+.detail-panel > .sim {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+@media (max-width: 680px) {
+  .film-stage { border-radius: 14px; }
+  .film-canvas-wrap { aspect-ratio: auto; height: 475px; }
+  .film-controls { padding: 10px 12px 12px; }
+  .film-caption { padding: 10px 12px; font-size: 0.86rem; }
+  .film-note { padding: 8px 12px 11px; font-size: 0.8rem; }
+  .film-scrubber-wrap { flex: 1 1 100%; order: 3; }
+  .film-mode { flex: 1 1 100%; }
+  .film-chapter { min-height: 34px; font-size: 0.76rem; padding: 4px 9px; }
+}
+
